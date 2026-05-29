@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>招商中心 - 报名商品 Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="icon-rail" aria-label="主导航">
+        <div class="brand-mark"></div>
+        <button class="rail-item" title="首页">首</button>
+        <button class="rail-item" title="订单">订</button>
+        <button class="rail-item" title="样品">样</button>
+        <button class="rail-item active" title="商品">商</button>
+        <button class="rail-item" title="合作">合</button>
+        <button class="rail-item" title="营销">营</button>
+        <button class="rail-item" title="内容">内</button>
+        <button class="rail-item" title="工具">工</button>
+        <button class="rail-item" title="资金">资</button>
+      </aside>
+
+      <aside class="side-menu">
+        <div class="system-title">
+          <span class="logo-block"></span>
+          <strong>招商中心</strong>
+          <button class="grid-btn" title="应用列表">▦</button>
+        </div>
+        <nav>
+          <section class="menu-group">
+            <button class="menu-title">发布管理 <span>⌃</span></button>
+            <a>发布计划</a>
+          </section>
+          <section class="menu-group">
+            <button class="menu-title">商品计划 <span>⌃</span></button>
+            <a>合作计划</a>
+            <a>特殊申请</a>
+            <a>延期管理</a>
+          </section>
+          <section class="menu-group expanded">
+            <button class="menu-title blue">招商活动 <span>⌃</span></button>
+            <a>我的活动</a>
+            <a class="selected">报名商品</a>
+          </section>
+          <section class="menu-group">
+            <button class="menu-title">拓品管理 <span>⌃</span></button>
+            <a>商品公海</a>
+            <a>公开商品库</a>
+            <a>反需线索</a>
+            <a>橱窗线索</a>
+            <a>我的拓品</a>
+          </section>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <div></div>
+          <div class="top-actions">
+            <button class="platform-btn">抖音 <span>⌄</span></button>
+            <button class="notice-btn" aria-label="消息"><span>99+</span></button>
+            <div class="avatar"></div>
+          </div>
+        </header>
+
+        <section class="notice">
+          <span class="info-dot">i</span>
+          页面数据说明：数据来源为 es 清洗，可能存在 3-5 分钟的数据同步误差
+        </section>
+
+        <section class="filter-panel" aria-label="筛选">
+          <div class="panel-heading">
+            <h2>筛选</h2>
+            <button id="resetBtn">◇ 重置</button>
+          </div>
+          <div class="filter-row">
+            <label class="combined-field">
+              <select id="searchType">
+                <option value="name">商品名称</option>
+                <option value="id">商品 ID</option>
+              </select>
+              <input id="keywordInput" type="search" placeholder="请输入" />
+            </label>
+            <label>
+              <span>店铺名称</span>
+              <select id="shopSelect">
+                <option value="">请选择或搜索所属店铺</option>
+                <option value="赫系官方">赫系官方</option>
+                <option value="JOINFIT官方">JOINFIT官方</option>
+                <option value="鸭妈官方">鸭妈官方</option>
+              </select>
+            </label>
+            <label>
+              <span>活动名称</span>
+              <select id="activitySelect">
+                <option value="">请选择</option>
+                <option value="抖老板招商全品类010">抖老板招商全品类010</option>
+                <option value="618爆品扶持计划">618爆品扶持计划</option>
+              </select>
+            </label>
+            <label>
+              <span>计划来源</span>
+              <select id="sourceSelect">
+                <option value="">请选择</option>
+                <option value="团长">团长</option>
+                <option value="商家">商家</option>
+              </select>
+            </label>
+            <button class="primary-btn" id="searchBtn">查询</button>
+          </div>
+        </section>
+
+        <section class="table-panel">
+          <div class="table-toolbar">
+            <div class="table-title">
+              <h2>数据列表</h2>
+              <div class="category-refresh" id="categoryRefresh">
+                <button class="refresh-btn" id="refreshCategoryBtn" type="button" aria-label="更新商品类目信息">
+                  <span class="refresh-icon" aria-hidden="true">↻</span>
+                </button>
+                <span class="refresh-tip">点击更新商品类目信息</span>
+                <span class="tag" id="refreshMessage" hidden></span>
+              </div>
+              <button class="reset-demo-btn" id="resetRefreshDemoBtn" type="button">
+                <span aria-hidden="true">◇</span>
+                重置功能
+              </button>
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="coShopOnly" />
+              我的合作店铺
+              <span class="question">?</span>
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>商品信息</th>
+                  <th>计划状态</th>
+                  <th>计划来源</th>
+                  <th><button class="sort-btn" data-sort="price">价格 ↕</button></th>
+                  <th><button class="sort-btn" data-sort="commission">佣金 ↕</button></th>
+                  <th><button class="sort-btn" data-sort="serviceRate">服务费率 ↕</button></th>
+                  <th>推广时间</th>
+                  <th><button class="sort-btn" data-sort="protection">团长保护期 ↕</button></th>
+                  <th>所属活动</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+            <div class="empty-state" id="emptyState" hidden>暂无匹配商品，请调整筛选条件</div>
+          </div>
+
+          <div class="pagination">
+            <span id="totalText">共 10000 条</span>
+            <button class="page-btn" id="prevPage">‹</button>
+            <div id="pageList" class="page-list"></div>
+            <button class="page-btn" id="nextPage">›</button>
+            <select id="pageSizeSelect">
+              <option value="20">20 条/页</option>
+              <option value="50">50 条/页</option>
+              <option value="100">100 条/页</option>
+            </select>
+            <label class="jump-field">前往 <input id="jumpInput" inputmode="numeric" /></label>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="planDialog">
+      <form method="dialog">
+        <header>
+          <h3>发布计划</h3>
+          <button value="cancel" aria-label="关闭">×</button>
+        </header>
+        <div id="dialogContent" class="dialog-content"></div>
+        <footer>
+          <button value="cancel">取消</button>
+          <button class="primary-btn" value="confirm">确认发布</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
